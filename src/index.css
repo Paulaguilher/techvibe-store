@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* =========================================
+   DARK MODE via CSS Custom Properties
+   This works 100% regardless of Tailwind version
+   ========================================= */
+
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f4f4f5;
+  --bg-input: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-tertiary: #71717a;
+  --text-muted: #a1a1aa;
+  --border-color: #e4e4e7;
+  --border-light: #f4f4f5;
+  --hover-bg: #f4f4f5;
+  --card-bg: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --footer-bg: #09090b;
+  --footer-text: #52525b;
+  --orange-light: rgba(255, 125, 0, 0.1);
+  --red-light: rgba(239, 68, 68, 0.05);
+  --green-light: rgba(34, 197, 94, 0.05);
+  --amber-light: rgba(245, 158, 11, 0.05);
+  --scrollbar-thumb: #d4d4d8;
+  --code-bg: #09090b;
+}
+
+.dark {
+  --bg-primary: #09090b;
+  --bg-secondary: #18181b;
+  --bg-tertiary: #18181b;
+  --bg-input: #27272a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --text-muted: #52525b;
+  --border-color: #27272a;
+  --border-light: #18181b;
+  --hover-bg: #27272a;
+  --card-bg: #18181b;
+  --header-bg: rgba(9, 9, 11, 0.95);
+  --footer-bg: #09090b;
+  --footer-text: #71717a;
+  --orange-light: rgba(249, 115, 22, 0.12);
+  --red-light: rgba(239, 68, 68, 0.1);
+  --green-light: rgba(34, 197, 94, 0.1);
+  --amber-light: rgba(245, 158, 11, 0.1);
+  --scrollbar-thumb: #3f3f46;
+  --code-bg: #000000;
+}
+
+/* Apply variables globally */
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Force html background too */
+html {
+  background-color: var(--bg-primary) !important;
+  transition: background-color 0.3s ease;
+}
+
+/* Root container */
+#root {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* App wrapper */
+.app-root {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Transition for everything */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Header */
+header {
+  background-color: var(--header-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Cards & containers */
+.bg-white {
+  background-color: var(--card-bg) !important;
+}
+.bg-zinc-50, .bg-zinc-100, .dark\:bg-zinc-900, .dark\:bg-zinc-800 {
+  background-color: var(--bg-tertiary) !important;
+}
+.dark\:bg-black {
+  background-color: #000000 !important;
+}
+
+/* Text */
+.text-zinc-900 {
+  color: var(--text-primary) !important;
+}
+.text-zinc-500, .text-zinc-600 {
+  color: var(--text-secondary) !important;
+}
+.text-zinc-400 {
+  color: var(--text-muted) !important;
+}
+
+/* Borders */
+.border-zinc-200 {
+  border-color: var(--border-color) !important;
+}
+.border-zinc-100 {
+  border-color: var(--border-light) !important;
+}
+
+/* Footer */
+footer {
+  background-color: var(--footer-bg) !important;
+}
+footer .text-zinc-500 {
+  color: var(--footer-text) !important;
+}
+
+/* Hover states */
+.hover\:bg-zinc-100:hover, .dark\:hover\:bg-zinc-800:hover {
+  background-color: var(--hover-bg) !important;
+}
+
+/* Inputs */
+input, select, textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb) !important;
+}
+
+/* Light text on dark bg stays white */
+.text-white {
+  color: #ffffff !important;
+}
+
+/* Orange stays orange */
+.text-orange-500, .text-orange-600 {
+  color: #f97316 !important;
+}
+
+/* Admin sidebar stays black */
+.bg-black {
+  background-color: #09090b !important;
+}
+
+/* Modal backdrop */
+.bg-black\/70, .bg-black\/80 {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Code blocks */
+.bg-black.text-zinc-300 {
+  background-color: var(--code-bg) !important;
+}
+
+/* Badge backgrounds */
+.bg-zinc-200 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* Admin sidebar stays black/dark */
+aside.bg-black {
+  background-color: #0a0a0a !important;
+}
+
+/* Admin content area background */
+.flex-1.min-w-0 {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Admin table headers */
+.dark .bg-zinc-50,
+.bg-zinc-50 {
+  background-color: var(--bg-input) !important;
+}
+
+/* Admin top bar gradient */
+.from-orange-600 {
+  --tw-gradient-from: #ea580c !important;
+}
+.to-orange-700 {
+  --tw-gradient-to: #c2410c !important;
+}
+
+/* Ensure dark mode works on admin content */
+.dark .admin-content {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Admin panel text in dark mode */
+.dark .text-zinc-900 {
+  color: var(--text-primary) !important;
+}
+
+/* Orange header text stays white */
+.text-white {
+  color: #ffffff !important;
+}
+
+/* Admin sidebar user name */
+.dark .text-orange-500 {
+  color: #f97316 !important;
+}
